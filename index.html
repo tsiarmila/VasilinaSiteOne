@@ -13,40 +13,69 @@
             font-family: 'Inter', 'Segoe UI', sans-serif;
         }
 
-        body {
-            /* Более насыщенный и динамичный градиент */
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 40%, #93c5fd 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-        }
+body {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 40%, #93c5fd 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center; /* Центрируем по вертикали */
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto; /* Разрешаем скролл, если экран совсем маленький */
+    padding: 40px 20px; /* Даем отступы сверху и снизу */
+}
 
-        /* Декоративные элементы для проверки эффекта стекла */
+        /* Декоративные элементы */
         .shape {
-            position: absolute;
+            position: fixed;
             border-radius: 50%;
-            background: linear-gradient(45deg, rgba(255,255,255,0.2), rgba(255,255,255,0.5));
-            filter: blur(10px);
+            background: linear-gradient(45deg, rgba(255,255,255,0.3), rgba(255,255,255,0.6));
+            filter: blur(20px);
             z-index: 0;
-            animation: move 20s infinite alternate;
+            /* Ускорила до 12 секунд и добавила плавности */
+            animation: move-intense 12s infinite ease-in-out alternate;
         }
 
-        .shape-1 { width: 400px; height: 400px; top: -100px; left: -100px; }
-        .shape-2 { width: 300px; height: 300px; bottom: -50px; right: 10%; background: #60a5fa; opacity: 0.5; }
+        .shape-1 {
+            width: 500px;
+            height: 500px;
+            top: -150px;
+            left: -100px;
+        }
 
-        @keyframes move {
-            from { transform: translate(0, 0); }
-            to { transform: translate(50px, 100px); }
+        /* Второй шар заставим двигаться в противофазе */
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            bottom: -100px;
+            right: 5%;
+            background: #60a5fa;
+            opacity: 0.6;
+            animation-duration: 15s; /* Другой темп для хаотичности */
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes move-intense {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            50% {
+                /* Шар улетает дальше и немного меняет форму */
+                transform: translate(150px, 200px) scale(1.2) rotate(90deg);
+            }
+            100% {
+                /* В конечной точке он смещается еще сильнее */
+                transform: translate(-50px, 350px) scale(0.9) rotate(180deg);
+            }
         }
 
         .login-container {
             width: 100%;
             max-width: 420px;
-            padding: 20px;
             z-index: 10;
+            /* Слегка приподнимаем форму над оптическим центром */
+            margin-top: -5vh;
+            padding: 20px;
         }
 
         .brand-section {
